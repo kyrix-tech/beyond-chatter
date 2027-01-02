@@ -226,6 +226,17 @@ a.episode-tile { display: flex; text-decoration: none; }
 .note-prompt .eyebrow { margin-bottom: 10px; }
 .note-prompt h2 { font: 500 24px/1.2 var(--display); letter-spacing: -.035em; max-width: 620px; margin: 0; }
 .note-prompt-number { margin-left: auto; color: #92978a; font: 9px/1.5 var(--mono); text-align: right; white-space: nowrap; }
+.host-note { padding: 76px 17vw 88px; background: #171f19; border-top: 1px solid var(--line); }
+.host-note h2 { color: var(--ink); font: 500 45px/.98 var(--display); letter-spacing: -.07em; margin: 12px 0; }
+.host-note > p:not(.eyebrow) { max-width: 610px; color: #a6a89e; font-size: 17px; line-height: 1.7; }
+.host-note .text-link { display: inline-block; margin-top: 17px; padding-left: 0; }
+.notes-follow-card { padding: 31px; border: 1px solid rgba(233,231,220,.13); background: linear-gradient(145deg, #202c23, #171f19); }
+.notes-follow-card .note-prompt-mark { display: block; margin-bottom: 24px; }
+.notes-follow-card .eyebrow { margin: 0 0 10px; }
+.notes-follow-card h2 { color: var(--ink); font: 500 29px/1.06 var(--display); letter-spacing: -.055em; margin: 0 0 23px; }
+.notes-follow-card .pill-button { display: inline-flex; }
+.note-prompt-link { margin-left: auto; border-bottom: 1px solid rgba(184,216,120,.5); padding: 0 0 7px 12px; color: var(--acid); font: 9px var(--mono); text-decoration: none; white-space: nowrap; }
+.note-prompt-link:hover { border-color: var(--acid); }
 .page-home .footer, .page-listen .footer, .page-episodes .footer, .page-show .footer, .page-notes .footer { margin-top: 0; }
 @keyframes orbit-glow { 0%,100% { transform: scale(.96); opacity: .72; } 50% { transform: scale(1.04); opacity: 1; } }
 
@@ -310,6 +321,8 @@ a.episode-tile { display: flex; text-decoration: none; }
   .archive-intro { margin-top: 5px; }
   .archive-end { align-items: flex-start; gap: 18px; flex-direction: column; }
   .show-page { min-height: 550px; padding-top: 95px; }
+  .host-note { padding: 65px 8vw 76px; }
+  .host-note h2 { font-size: 39px; }
   .principle-grid { grid-template-columns: 1fr; gap: 3px; margin-top: 35px; }
   .principle-grid article { min-height: 0; padding: 22px 0; }
   .principle-grid h2 { margin: 20px 0 10px; }
@@ -317,6 +330,10 @@ a.episode-tile { display: flex; text-decoration: none; }
   .note-prompt { padding: 22px 18px; align-items: flex-start; gap: 12px; }
   .note-prompt h2 { font-size: 21px; }
   .note-prompt-number { font-size: 7px; }
+  .notes-follow-card { padding: 24px 20px; }
+  .notes-follow-card h2 { font-size: 25px; }
+  .note-prompt { flex-wrap: wrap; }
+  .note-prompt-link { margin-left: 46px; }
   .listen-page .listen-heading h1 { font-size: 58px; }
   .listen-page .episode-info h2 { font-size: 24px; }
   .audio-note { text-align: left; line-height: 1.6; }
@@ -326,4 +343,84 @@ a.episode-tile { display: flex; text-decoration: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .motion-ready .reveal { opacity: 1; transform: none; }
+}
+
+/* Stack the hero on tablets and phones so the copy and artwork never share space. */
+@media (max-width: 1200px) {
+  .hero {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 124px 8vw 30px;
+  }
+  .hero-meta { left: 8vw; right: auto; top: 30px; }
+  .hero-copy { max-width: 680px; margin: 0; }
+  .hero h1 { font-size: clamp(58px, 7vw, 76px); line-height: .94; }
+  .hero-art {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    flex: none;
+    width: min(46vw, 350px);
+    margin: 38px auto 34px;
+    animation-name: art-arrive-flow;
+  }
+  .hero-foot {
+    position: relative;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    margin-top: 0;
+  }
+  .side-note { display: none; }
+}
+@media (max-width: 650px) {
+  .hero { padding: 112px 7vw 27px; }
+  .hero-meta { left: 7vw; top: 28px; font-size: 8px; }
+  .hero-copy { width: 100%; max-width: none; }
+  .hero h1 { font-size: clamp(44px, 11.7vw, 68px); line-height: .98; }
+  .hero-intro { max-width: 100%; margin-top: 18px; }
+  .hero-art { width: min(70vw, 325px); margin: 31px auto 29px; }
+  .hero-foot { gap: 9px; font-size: 8px; }
+}
+@keyframes art-arrive-flow {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 950px) {
+  .topbar { height: 74px; }
+  .topbar nav { display: none; }
+  .topbar nav.open {
+    display: flex;
+    position: absolute;
+    top: 73px;
+    left: 0;
+    right: 0;
+    z-index: 11;
+    flex-direction: column;
+    gap: 19px;
+    padding: 22px 8vw;
+    background: rgba(17,23,20,.98);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .top-cta { margin-left: auto; margin-right: 15px; }
+  .menu-toggle { display: flex; flex-direction: column; gap: 5px; padding: 10px 0 10px 8px; }
+  .menu-toggle i { width: 20px; height: 1px; }
+}
+@media (max-width: 650px) {
+  .topbar { height: 70px; }
+  .topbar nav.open { top: 69px; padding-inline: 7vw; }
+}
+@media (max-width: 380px) {
+  .topbar { padding-inline: 12px; }
+  .wordmark { gap: 7px; font-size: 10px; }
+  .wordmark .mark { width: 35px; height: 35px; }
+  .topbar .top-cta { margin-right: 8px; padding: 8px 9px; font-size: 8px; white-space: nowrap; }
+}
+@media (min-width: 1201px) {
+  .hero-copy > .pill-button { position: relative; top: -18px; }
 }
