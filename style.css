@@ -150,7 +150,7 @@ body {
 
 .hero-meta {
     position: absolute;
-    top: 38px;
+    top: 18px;
     left: 11.2vw;
     display: flex;
     align-items: center;
@@ -217,7 +217,7 @@ body {
 .pill-button {
     display: inline-flex;
     align-items: center;
-    gap: 23px;
+    gap: 2  3px;
     background: var(--acid);
     padding: 15px 18px;
     border-radius: 50px;
